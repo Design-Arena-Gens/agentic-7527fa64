@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Préparation Entretien - Maintenance des Ponts</title>
+    <style>
+        @media print {
+            body {
+                margin: 0;
+                padding: 20mm;
+            }
+            .no-print {
+                display: none;
+            }
+            .page-break {
+                page-break-after: always;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            direction: ltr;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            color: #2c3e50;
+            font-size: 22px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::before {
+            content: "📋";
+            margin-right: 10px;
+            font-size: 24px;
+        }
+
+        .intro-section .section-title::before {
+            content: "👤";
+        }
+
+        .projects-section .section-title::before {
+            content: "🏗️";
+        }
+
+        .skills-section .section-title::before {
+            content: "⚙️";
+        }
+
+        .text-box {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            line-height: 1.8;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .text-box p {
+            margin-bottom: 15px;
+        }
+
+        .text-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #27ae60;
+        }
+
+        .project-card h3 {
+            color: #27ae60;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .project-card ul {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .project-card li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-print {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-print:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        @media screen and (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+
+            .text-box {
+                font-size: 15px;
+                padding: 20px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                min-width: 100%;
+            }
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .note {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .note strong {
+            color: #2196F3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏗️ Préparation Entretien d'Embauche</h1>
+            <p>Maintenance et Réhabilitation des Ponts</p>
+        </div>
+
+        <div class="content">
+            <div class="section intro-section">
+                <h2 class="section-title">Présentation Personnelle</h2>
+                <div class="text-box">
+                    <p><strong>Bonjour,</strong></p>
+                    <p>Je m'appelle <span class="highlight">[Votre Nom]</span>. Je suis ingénieur en génie civil avec <span class="highlight">[X années]</span> d'expérience dans la construction et la maintenance des structures.</p>
+                    <p>J'ai travaillé sur plusieurs projets de ponts et je connais bien les techniques de réparation et de réhabilitation. Je suis très motivé pour travailler avec votre entreprise parce que j'aime le travail de qualité et la sécurité des ouvrages.</p>
+                    <p>Je parle français de base, mais je comprends bien et j'apprends vite. Je suis une personne sérieuse, organisée et j'aime travailler en équipe.</p>
+                </div>
+            </div>
+
+            <div class="note no-print">
+                <strong>💡 Conseil:</strong> Remplacez <span class="highlight">[Votre Nom]</span> et <span class="highlight">[X années]</span> par vos informations réelles avant d'imprimer.
+            </div>
+
+            <div class="section projects-section">
+                <h2 class="section-title">Mes Projets et Compétences</h2>
+
+                <div class="project-card">
+                    <h3>🔧 Maintenance des Ponts</h3>
+                    <ul>
+                        <li>J'ai fait des inspections de ponts pour trouver les problèmes</li>
+                        <li>J'ai réparé des fissures dans le béton</li>
+                        <li>J'ai changé des joints de dilatation</li>
+                        <li>J'ai renforcé des structures avec des matériaux modernes</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <h3>🏗️ Réhabilitation</h3>
+                    <ul>
+                        <li>J'ai participé à la réhabilitation de ponts anciens</li>
+                        <li>J'ai travaillé sur la protection contre la corrosion</li>
+                        <li>J'ai fait des travaux de peinture et de revêtement</li>
+                        <li>J'ai contrôlé la qualité des travaux</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <h3>📊 Gestion de Projet</h3>
+                    <ul>
+                        <li>J'ai géré des équipes sur les chantiers</li>
+                        <li>J'ai préparé des rapports techniques simples</li>
+                        <li>Je respecte toujours les règles de sécurité</li>
+                        <li>Je sais utiliser les équipements de chantier</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section skills-section">
+                <h2 class="section-title">Mes Capacités pour ce Travail</h2>
+                <div class="skills-grid">
+                    <div class="skill-item">✅ Inspection des ponts</div>
+                    <div class="skill-item">✅ Réparation du béton</div>
+                    <div class="skill-item">✅ Travail en hauteur</div>
+                    <div class="skill-item">✅ Lecture de plans</div>
+                    <div class="skill-item">✅ Sécurité au travail</div>
+                    <div class="skill-item">✅ Travail d'équipe</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Pourquoi moi pour ce poste?</h2>
+                <div class="text-box">
+                    <p>Je peux faire ce travail parce que:</p>
+                    <p>✓ J'ai de l'expérience pratique avec les ponts</p>
+                    <p>✓ Je connais les techniques de maintenance et réhabilitation</p>
+                    <p>✓ Je suis sérieux et je fais attention aux détails</p>
+                    <p>✓ J'apprends vite les nouvelles méthodes</p>
+                    <p>✓ Je respecte les règles de sécurité</p>
+                    <p>✓ Je veux améliorer mon français en travaillant</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Questions que je peux poser</h2>
+                <div class="text-box">
+                    <p><strong>Phrases simples pour l'entretien:</strong></p>
+                    <p>• "Quels types de ponts vous réparez?"</p>
+                    <p>• "Combien de personnes dans l'équipe?"</p>
+                    <p>• "Quels équipements vous utilisez?"</p>
+                    <p>• "Il y a une formation au début?"</p>
+                    <p>• "Quand je peux commencer?"</p>
+                </div>
+            </div>
+
+            <div class="buttons no-print">
+                <button class="btn btn-print" onclick="window.print()">🖨️ Imprimer</button>
+                <button class="btn btn-download" onclick="downloadPDF()">📄 Télécharger PDF</button>
+            </div>
+        </div>
+
+        <div class="footer no-print">
+            <p>📞 Bon courage pour votre entretien! | Préparez-vous bien et soyez confiant!</p>
+        </div>
+    </div>
+
+    <script>
+        function downloadPDF() {
+            alert('Utilisez le bouton "Imprimer" et choisissez "Enregistrer au format PDF" dans les options de votre navigateur.');
+            window.print();
+        }
+
+        // Auto-focus on load for easy editing
+        window.onload = function() {
+            console.log('Document prêt pour impression ou personnalisation');
+        };
+    </script>
+</body>
+</html>
